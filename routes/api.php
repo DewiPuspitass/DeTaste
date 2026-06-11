@@ -1,7 +1,10 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\MenuController;
+use App\Http\Controllers\PlaceController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\VisitController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -20,4 +23,7 @@ Route::middleware('auth:sanctum')->group(function () {
     // profile
     Route::resource('profile', ProfileController::class)->only(['index', 'update']);
     Route::post('profile/update-password', [ProfileController::class, 'updatePassword'])->name('profile.update-password');
+
+    // place
+    Route::resource('place', PlaceController::class);
 });
