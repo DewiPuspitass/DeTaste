@@ -77,4 +77,10 @@ return [
         public_path('storage') => storage_path('app/public'),
     ],
 
+    'directories' => [
+        'visits' => 'visits',
+        'menus' => 'menus',
+
+    ]
+
 ];

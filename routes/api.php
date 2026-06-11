@@ -26,4 +26,10 @@ Route::middleware('auth:sanctum')->group(function () {
 
     // place
     Route::resource('place', PlaceController::class);
+
+    // visit
+    Route::resource('place/{id}/visit', VisitController::class);
+
+    // Menu
+    Route::post('/upload-photo-menu', [MenuController::class, 'uploadPhotoMenu'])->name('upload-photo-menu');
 });
