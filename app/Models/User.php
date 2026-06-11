@@ -6,6 +6,7 @@ namespace App\Models;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
@@ -40,5 +41,20 @@ class User extends Authenticatable
             'password' => 'hashed',
             'is_allowed' => 'boolean',
         ];
+    }
+
+    public function companions(): HasMany
+    {
+        return $this->hasMany(Companion::class);
+    }
+
+    public function visits(): HasMany
+    {
+        return $this->hasMany(Visit::class);
+    }
+
+    public function visitParticipants(): HasMany
+    {
+        return $this->hasMany(VisitParticipant::class);
     }
 }
