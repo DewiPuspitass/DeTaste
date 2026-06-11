@@ -36,4 +36,17 @@ class PlaceController extends Controller
             'data' => $place,
         ]);
     }
+
+    public function destroy(string $id): JsonResponse
+    {
+        Place::query()
+            ->where('id', '=', $id)
+            ->whereRelation('visits', 'user_id', '=', auth()->id())
+            ->delete();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Place deleted successfully',
+        ]);
+    }
 }
